@@ -4,6 +4,7 @@ import { useLang } from "../context/LanguageContext";
 import Logo from "./Logo";
 import PaymentBadges from "./PaymentBadges";
 import { legalEntity } from "../lib/legal-entity";
+import { APP_STORE_URL, PLAY_STORE_URL } from "../lib/appLinks";
 
 export default function Footer() {
   const { t, lang } = useLang();
@@ -20,6 +21,16 @@ export default function Footer() {
             <p className="max-w-xs text-sm leading-relaxed text-slate-400">
               {t("footer.tagline")} — {t("about.sub")}
             </p>
+            <div className="mt-5 flex flex-wrap items-center gap-3">
+              <a href={PLAY_STORE_URL} target="_blank" rel="noopener noreferrer" aria-label={ar ? "حمّل التطبيق من Google Play" : "Get it on Google Play"} className="transition-opacity hover:opacity-80">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={ar ? "/badges/google-play-ar.png" : "/badges/google-play-en.png"} alt={ar ? "احصل عليه من Google Play" : "Get it on Google Play"} width={135} height={40} className="h-10 w-auto" />
+              </a>
+              <a href={APP_STORE_URL} target="_blank" rel="noopener noreferrer" aria-label={ar ? "حمّل التطبيق من App Store" : "Download on the App Store"} className="transition-opacity hover:opacity-80">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/badges/app-store-en.svg" alt="Download on the App Store" width={120} height={40} className="h-10 w-auto" />
+              </a>
+            </div>
           </div>
 
           {/* Product links */}

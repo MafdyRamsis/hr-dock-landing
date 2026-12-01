@@ -1,10 +1,9 @@
 "use client";
 import { useLang } from "../context/LanguageContext";
+import { APP_STORE_URL, PLAY_STORE_URL } from "../lib/appLinks";
 
-// Unlisted App Store link: the app is not in App Store search, so this
-// button and QR code are how employees reach it.
-export const APP_STORE_URL = "https://apps.apple.com/app/id6819200736";
-
+// Official store badges (Google Play: AR/EN artwork from Google; App Store:
+// Apple's badge). One QR code that opens the right store on each phone.
 export default function MobileApp() {
   const { lang } = useLang();
   const ar = lang === "ar";
@@ -21,24 +20,43 @@ export default function MobileApp() {
               ? "سجّل الحضور، اطلب إجازة، وشوف قسيمة راتبك من موبايلك. سجّل الدخول ببيانات الحساب اللي بتديهالك إدارة الموارد البشرية في شركتك."
               : "Check in, request leave and see your payslip from your phone. Sign in with the account details your company's HR gives you."}
           </p>
-          <a
-            href={APP_STORE_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-3 rounded-xl bg-slate-900 px-6 py-3 text-white shadow-sm transition-colors hover:bg-slate-700"
-          >
-            <span className="flex flex-col leading-tight text-start">
-              <span className="text-xs text-slate-300">{ar ? "حمّل من" : "Download on the"}</span>
-              <span className="text-lg font-semibold">App Store</span>
-            </span>
-          </a>
-          <p className="mt-3 text-sm text-slate-500">{ar ? "لأجهزة iPhone" : "For iPhone"}</p>
+          <div className="flex flex-wrap items-center justify-center gap-3 md:justify-start">
+            <a
+              href={PLAY_STORE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={ar ? "حمّل التطبيق من Google Play" : "Get it on Google Play"}
+              className="transition-opacity hover:opacity-80"
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={ar ? "/badges/google-play-ar.png" : "/badges/google-play-en.png"}
+                alt={ar ? "احصل عليه من Google Play" : "Get it on Google Play"}
+                width={162}
+                height={48}
+                className="h-12 w-auto"
+              />
+            </a>
+            <a
+              href={APP_STORE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={ar ? "حمّل التطبيق من App Store" : "Download on the App Store"}
+              className="transition-opacity hover:opacity-80"
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/badges/app-store-en.svg" alt="Download on the App Store" width={144} height={48} className="h-12 w-auto" />
+            </a>
+          </div>
+          <p className="mt-3 text-sm text-slate-500">{ar ? "لأجهزة Android و iPhone" : "For Android and iPhone"}</p>
         </div>
 
         <div className="flex flex-col items-center gap-3 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/app-store-qr.svg" alt={ar ? "رمز QR لتحميل تطبيق HR Dock" : "QR code to download the HR Dock app"} width={176} height={176} />
-          <p className="text-sm text-slate-600">{ar ? "امسح الكود بكاميرا الموبايل" : "Scan with your phone camera"}</p>
+          <img src="/app-download-qr.svg" alt={ar ? "رمز QR لتحميل تطبيق HR Dock" : "QR code to download the HR Dock app"} width={176} height={176} />
+          <p className="max-w-[11rem] text-center text-sm text-slate-600">
+            {ar ? "امسح الكود بكاميرا الموبايل، وهيفتحلك المتجر المناسب" : "Scan with your phone camera to open your store"}
+          </p>
         </div>
       </div>
     </section>
