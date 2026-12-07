@@ -1,7 +1,7 @@
 // Store links for the HR Dock employee app.
 export const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.hrdock.mobile";
-// Unlisted App Store link: the iOS app does not appear in App Store search.
-export const APP_STORE_URL = "https://apps.apple.com/app/id6819200736";
+// App Store listing for the released iOS app (com.hrdock.app).
+export const APP_STORE_URL = "https://apps.apple.com/app/id6838763755";
 // One link for the QR code: sends each phone to its own store.
 export const APP_DOWNLOAD_URL = "https://www.hr-dock.com/download";
 
